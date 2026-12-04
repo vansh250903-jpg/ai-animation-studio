@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animora AI - Create Animated Videos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090912;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    border-bottom: 1px solid #252536;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 65px;
+}
+
+.badge {
+    display: inline-block;
+    background: #21163b;
+    color: #c4a5ff;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.15;
+    max-width: 850px;
+    margin: auto;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#a78bfa,#ec4899);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #aaa;
+    max-width: 600px;
+    margin: 22px auto;
+    line-height: 1.7;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#7c3aed,#db2777);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.section {
+    padding: 55px 6%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 35px;
+}
+
+.styles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+    gap: 15px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.style-card {
+    background: #151522;
+    border: 1px solid #29293b;
+    border-radius: 15px;
+    padding: 25px 10px;
+}
+
+.style-card .icon {
+    font-size: 38px;
+    margin-bottom: 13px;
+}
+
+.style-card h3 {
+    font-size: 15px;
+}
+
+.creator {
+    background: #12121e;
+    margin: 35px 6%;
+    padding: 35px 22px;
+    border-radius: 20px;
+    border: 1px solid #29293b;
+}
+
+.creator textarea {
+    width: 100%;
+    min-height: 110px;
+    background: #090912;
+    border: 1px solid #38384d;
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.creator button {
+    cursor: pointer;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.feature {
+    background: #151522;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    border: 1px solid #29293b;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: #c4a5ff;
+}
+
+.feature p {
+    color: #999;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.pricing {
+    background: #151522;
+    padding: 30px;
+    max-width: 320px;
+    margin: auto;
+    border-radius: 18px;
+    border: 1px solid #6d3bd1;
+}
+
+.pricing h3 {
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+    border-top: 1px solid #252536;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ ANIMORA AI</div>
+    <nav>
+        <a href="#styles">Styles</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="badge">✦ Your AI Animation Studio</div>
+
+    <h1>
+        Turn Your Ideas Into
+        <span class="gradient">Animated Stories</span>
+    </h1>
+
+    <p>
+        Create cinematic 3D animations, unique characters
+        and engaging AI-powered storytelling videos.
+        No animation skills required.
+    </p>
+
+    <a href="#creator" class="primary-btn">
+        Start Creating →
+    </a>
+
+</section>
+
+<section class="section" id="styles">
+
+    <h2>Explore Animation Styles</h2>
+
+    <p class="subtitle">
+        Different worlds. Unlimited storytelling possibilities.
+    </p>
+
+    <div class="styles">
+
+        <div class="style-card">
+            <div class="icon">🎬</div>
+            <h3>Cinematic 3D</h3>
+        </div>
+
+        <div class="style-card">
+            <div class="icon">🐼</div>
+            <h3>Talking Animals</h3>
+        </div>
+
+        <div class="style-card">
+            <div class="icon">🎨</div>
+            <h3>2D Cartoon</h3>
+        </div>
+
+        <div class="style-card">
+            <div class="icon">⚡</div>
+            <h3>Anime</h3>
+        </div>
+
+        <div class="style-card">
+            <div class="icon">👻</div>
+            <h3>Horror Stories</h3>
+        </div>
+
+        <div class="style-card">
+            <div class="icon">🧙</div>
+            <h3>Fantasy Worlds</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="creator" id="creator">
+
+    <h2>What do you want to create?</h2>
+
+    <p class="subtitle">
+        Describe your animation idea.
+    </p>
+
+    <textarea id="idea"
+    placeholder="Example: Create a funny conversation between two friends in a restaurant..."></textarea>
+
+    <button class="primary-btn" onclick="generateScript()">
+        Generate My Story →
+    </button>
+
+    <div id="result" style="margin-top:25px;color:#c4a5ff;"></div>
+
+</section>
+
+<section class="section" id="features">
+
+    <h2>Everything You Need</h2>
+
+    <p class="subtitle">
+        One platform for your entire animation workflow.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>✍️ AI Script Writer</h3>
+            <p>Turn simple ideas into engaging stories and dialogues.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🧑 Animated Characters</h3>
+            <p>Choose characters and build your own animated world.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🎙️ AI Voices</h3>
+            <p>Give every character a unique voice and personality.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🎥 AI Animation</h3>
+            <p>Transform your stories into animated video scenes.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💬 Auto Captions</h3>
+            <p>Create subtitles for engaging short-form content.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📱 Vertical Export</h3>
+            <p>Prepare videos for Instagram Reels and YouTube Shorts.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="pricing">
+
+    <h2>Simple & Affordable Pricing</h2>
+
+    <p class="subtitle">
+        Create more. Spend less.
+    </p>
+
+    <div class="pricing">
+
+        <h3>Creator Plan</h3>
+
+        <div class="price">₹299<span style="font-size:14px;">/month</span></div>
+
+        <p style="color:#aaa;line-height:2;">
+            ✔ AI Script Generation<br>
+            ✔ Character Library<br>
+            ✔ AI Voice Options<br>
+            ✔ Animation Credits<br>
+            ✔ HD Video Export
+        </p>
+
+        <a href="#creator" class="primary-btn">
+            Get Started
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Animora AI. All rights reserved.
+    <br><br>
+    Create. Animate. Inspire.
+</footer>
+
+<script>
+function generateScript() {
+    const idea = document.getElementById("idea").value.trim();
+    const result = document.getElementById("result");
+
+    if (!idea) {
+        result.innerText = "Please enter your animation idea first.";
+        return;
+    }
+
+    result.innerText =
+    "Your idea has been received! AI Script Generation will be connected in the next development stage.";
+}
+</script>
+
+</body>
+</html>
