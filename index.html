@@ -182,6 +182,11 @@ font-weight:bold;
 cursor:pointer;
 }
 
+.btn:disabled{
+opacity:.6;
+cursor:wait;
+}
+
 .btn:active{
 transform:scale(.98);
 }
@@ -208,6 +213,12 @@ border-radius:12px;
 margin-top:18px;
 line-height:1.7;
 color:#d8c6ff;
+overflow-wrap:anywhere;
+}
+
+.result pre{
+white-space:pre-wrap;
+font-family:Arial,sans-serif;
 }
 
 footer{
@@ -289,7 +300,9 @@ grid-template-columns:repeat(4,1fr);
 
 <textarea id="story" placeholder="Example: Two friends are sitting in a restaurant. One friend tells a hilarious joke and the other starts laughing..."></textarea>
 
-<button class="btn" onclick="makeScript()">✨ Generate Script</button>
+<button class="btn" id="scriptButton" onclick="makeScript()">
+✨ Generate Script
+</button>
 
 <div id="scriptResult" class="result"></div>
 </div>
@@ -335,6 +348,7 @@ Selected: Rahul
 <h2>04. Choose AI Voices</h2>
 
 <label>Character Voice</label>
+
 <select id="voice">
 <option>Male - Natural</option>
 <option>Male - Deep</option>
@@ -345,6 +359,7 @@ Selected: Rahul
 </select>
 
 <label>Language</label>
+
 <select id="language">
 <option>English</option>
 <option>Hindi</option>
@@ -357,6 +372,7 @@ Selected: Rahul
 <h2>05. Video Settings</h2>
 
 <label>Video Duration</label>
+
 <select id="duration">
 <option value="15">15 Seconds</option>
 <option value="30" selected>30 Seconds</option>
@@ -365,6 +381,7 @@ Selected: Rahul
 </select>
 
 <label>Video Format</label>
+
 <select id="format">
 <option>9:16 - Reels & Shorts</option>
 <option>16:9 - YouTube</option>
@@ -372,11 +389,11 @@ Selected: Rahul
 </select>
 
 <label>Animation Quality</label>
+
 <select id="quality">
 <option>Standard</option>
 <option>Premium Cinematic</option>
 </select>
-
 </div>
 
 <div class="box">
@@ -393,15 +410,13 @@ Complete your settings to prepare your project.
 
 <div class="box">
 <h2>07. Generate Animation</h2>
+<p class="small">Generate your AI animation script.</p>
 
-<p class="small">Review your project settings before generation.</p>
-
-<button class="btn" onclick="generateAnimation()">
+<button class="btn" id="animationButton" onclick="generateAnimation()">
 🚀 Prepare My Animation
 </button>
 
 <div id="finalResult" class="result"></div>
-
 </div>
 
 </main>
@@ -413,8 +428,15 @@ Create. Animate. Inspire.
 
 <script>
 
-let selectedStyle="Cinematic 3D";
-let selectedCharacter="Rahul";
+"use strict";
+
+const API_URL = "https://animora-ai-api.vansh250903.workers.dev/";
+
+let selectedStyle = "Cinematic 3D";
+let selectedCharacter = "Rahul";
+
+let cachedScript = "";
+let cachedRequest = "";
 
 function chooseStyle(element,style){
 
@@ -423,7 +445,10 @@ card.classList.remove("selected");
 });
 
 element.classList.add("selected");
-selectedStyle=style;
+
+selectedStyle = style;
+cachedScript = "";
+cachedRequest = "";
 
 }
 
@@ -435,67 +460,184 @@ card.classList.remove("selected");
 
 element.classList.add("selected");
 
-selectedCharacter=name;
+selectedCharacter = name;
 
-document.getElementById("characterInfo").innerText=
+document.getElementById("characterInfo").innerText =
 "Selected: "+name;
 
+cachedScript = "";
+cachedRequest = "";
+
 }
 
-function makeScript(){
+function getProjectData(){
 
-let story=document.getElementById("story").value.trim();
-let result=document.getElementById("scriptResult");
+return {
+story: document.getElementById("story").value.trim(),
+style: selectedStyle,
+character: selectedCharacter,
+duration: document.getElementById("duration").value + " seconds"
+};
 
-if(!story){
+}
+
+function getRequestKey(data){
+
+return JSON.stringify(data);
+
+}
+
+async function requestScript(){
+
+const data = getProjectData();
+
+if(!data.story){
 alert("Please enter your story idea first.");
-return;
+document.getElementById("story").focus();
+return null;
 }
 
-result.style.display="block";
+const requestKey = getRequestKey(data);
 
-result.innerHTML=
-"<strong>Your story idea is ready!</strong><br><br>"+
-story+
-"<br><br><span style='font-size:12px;'>"+
-"Actual AI script generation will be connected in a future stage."+
-"</span>";
+if(cachedScript && cachedRequest === requestKey){
+return cachedScript;
+}
+
+const response = await fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+});
+
+const result = await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(result.error || "AI generation failed. Please try again.");
+}
+
+if(!result.success || !result.script){
+throw new Error("The AI returned an empty script. Please try again.");
+}
+
+cachedScript = result.script;
+cachedRequest = requestKey;
+
+return result.script;
 
 }
 
-function generateAnimation(){
+async function makeScript(){
 
-let story=document.getElementById("story").value.trim();
+const button = document.getElementById("scriptButton");
+const result = document.getElementById("scriptResult");
 
-if(!story){
-alert("Please enter your story idea first.");
-return;
+button.disabled = true;
+button.textContent = "Generating AI Script...";
+
+result.style.display = "block";
+result.textContent = "✨ Animora AI is writing your animation script. Please wait...";
+
+try{
+
+const script = await requestScript();
+
+result.innerHTML = "";
+
+const heading = document.createElement("h3");
+heading.textContent = "✨ Your AI Animation Script";
+
+const content = document.createElement("pre");
+content.style.marginTop = "15px";
+content.textContent = script;
+
+result.appendChild(heading);
+result.appendChild(content);
+
+}catch(error){
+
+result.textContent = "Generation failed: " + error.message;
+
+}finally{
+
+button.disabled = false;
+button.textContent = "✨ Generate Script";
+
 }
 
-let duration=document.getElementById("duration").value;
-let voice=document.getElementById("voice").value;
-let language=document.getElementById("language").value;
-let quality=document.getElementById("quality").value;
+}
 
-let result=document.getElementById("finalResult");
+async function generateAnimation(){
 
-result.style.display="block";
+const button = document.getElementById("animationButton");
+const result = document.getElementById("finalResult");
 
-result.innerHTML=
-"<h3>🎬 Project Prepared!</h3><br>"+
-"Animation: "+selectedStyle+"<br>"+
-"Character: "+selectedCharacter+"<br>"+
-"Voice: "+voice+"<br>"+
-"Language: "+language+"<br>"+
-"Duration: "+duration+" seconds<br>"+
-"Quality: "+quality+"<br><br>"+
-"<strong>Your project interface is working!</strong><br>"+
-"<span style='font-size:12px;'>"+
-"The actual AI animation engine is not connected yet. "+
-"We will integrate it in the upcoming development stages."+
-"</span>";
+button.disabled = true;
+button.textContent = "Generating Your Script...";
+
+result.style.display = "block";
+
+result.textContent = "🚀 Animora AI is preparing your animation script. Please wait...";
+
+try{
+
+const script = await requestScript();
+
+const settings = getProjectData();
+
+result.innerHTML = "";
+
+const heading = document.createElement("h3");
+heading.textContent = "🎬 AI Script Generated Successfully!";
+
+const details = document.createElement("p");
+
+details.style.marginTop = "15px";
+
+details.textContent =
+"Animation: " + settings.style + "\n" +
+"Character: " + settings.character + "\n" +
+"Voice: " + document.getElementById("voice").value + "\n" +
+"Language: " + document.getElementById("language").value + "\n" +
+"Duration: " + settings.duration + "\n" +
+"Format: " + document.getElementById("format").value + "\n" +
+"Quality: " + document.getElementById("quality").value;
+
+details.style.whiteSpace = "pre-line";
+
+const scriptHeading = document.createElement("h3");
+scriptHeading.style.marginTop = "20px";
+scriptHeading.textContent = "Your Animation Script";
+
+const content = document.createElement("pre");
+content.style.marginTop = "12px";
+content.textContent = script;
+
+const note = document.createElement("p");
+note.style.marginTop = "20px";
+note.style.fontSize = "13px";
+note.textContent =
+"Your AI script is ready. Actual video rendering and animation generation will be connected in the next development stage.";
+
+result.appendChild(heading);
+result.appendChild(details);
+result.appendChild(scriptHeading);
+result.appendChild(content);
+result.appendChild(note);
 
 result.scrollIntoView({behavior:"smooth"});
+
+}catch(error){
+
+result.textContent = "Generation failed: " + error.message;
+
+}finally{
+
+button.disabled = false;
+button.textContent = "🚀 Prepare My Animation";
+
+}
 
 }
 
