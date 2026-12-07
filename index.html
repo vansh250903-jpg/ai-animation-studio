@@ -3,238 +3,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animora AI - Animation Studio</title>
+<title>Animora AI - AI Animation Studio</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#090912;
-color:white;
-font-family:Arial,sans-serif;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-header{
-padding:18px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #29293b;
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+    min-height: 100vh;
 }
 
-.logo{
-font-size:23px;
-font-weight:bold;
-color:#b69aff;
+header {
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202438;
 }
 
-header a{
-color:white;
-text-decoration:none;
-font-size:14px;
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
 }
 
-.hero{
-text-align:center;
-padding:55px 20px 35px;
+.logo span {
+    color: white;
 }
 
-.hero h1{
-font-size:38px;
-margin-bottom:15px;
+.header-tag {
+    color: #aaa;
+    font-size: 13px;
 }
 
-.gradient{
-background:linear-gradient(90deg,#a78bfa,#ec4899);
--webkit-background-clip:text;
-color:transparent;
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 20px 60px;
 }
 
-.hero p{
-color:#999;
-line-height:1.6;
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-.container{
-max-width:850px;
-margin:auto;
-padding:15px;
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
 }
 
-.box{
-background:#151522;
-border:1px solid #303047;
-padding:22px;
-border-radius:16px;
-margin-bottom:20px;
+.hero h1 span {
+    color: #a78bfa;
 }
 
-h2{
-font-size:19px;
-margin-bottom:18px;
+.hero p {
+    color: #a5a8b8;
+    line-height: 1.6;
 }
 
-.small{
-font-size:13px;
-color:#999;
-margin-top:-10px;
-margin-bottom:18px;
+.panel {
+    background: #111625;
+    border: 1px solid #252c42;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
 }
 
-.styles{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
+.section-title {
+    font-size: 18px;
+    margin-bottom: 17px;
 }
 
-.card{
-background:#202033;
-border:2px solid transparent;
-border-radius:12px;
-padding:18px 10px;
-text-align:center;
-cursor:pointer;
-transition:.2s;
+textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    background: #090e1b;
+    border: 1px solid #303951;
+    border-radius: 10px;
+    padding: 16px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
 }
 
-.card.selected{
-border-color:#a78bfa;
-background:#30234a;
+textarea:focus, select:focus {
+    border-color: #9875ff;
 }
 
-.card .icon{
-font-size:32px;
-margin-bottom:10px;
+textarea::placeholder {
+    color: #737b91;
 }
 
-.card h3{
-font-size:14px;
+.small-text {
+    color: #8991a7;
+    font-size: 12px;
+    margin-top: 10px;
 }
 
-label{
-display:block;
-margin-bottom:10px;
-font-size:14px;
-color:#ddd;
+.style-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 }
 
-textarea,select,input{
-width:100%;
-background:#090912;
-border:1px solid #39394e;
-border-radius:10px;
-padding:14px;
-color:white;
-font-size:15px;
-margin-bottom:15px;
-outline:none;
+.style-card {
+    background: #0b1120;
+    border: 1px solid #303951;
+    border-radius: 11px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
 }
 
-textarea{
-height:125px;
-resize:vertical;
+.style-card:hover {
+    border-color: #a78bfa;
 }
 
-select option{
-background:#151522;
+.style-card.active {
+    border: 2px solid #a78bfa;
+    background: #211a3d;
 }
 
-.characters{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
+.style-icon {
+    font-size: 28px;
+    margin-bottom: 9px;
 }
 
-.character{
-padding:20px 10px;
-text-align:center;
-background:#202033;
-border:2px solid transparent;
-border-radius:12px;
-cursor:pointer;
+.style-card strong {
+    font-size: 13px;
 }
 
-.character.selected{
-border-color:#a78bfa;
-background:#30234a;
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
-.character .emoji{
-font-size:42px;
-margin-bottom:10px;
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #c4c8d7;
 }
 
-.character p{
-font-size:13px;
-color:#aaa;
-margin-top:5px;
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    background: #090e1b;
+    border: 1px solid #303951;
+    color: white;
+    font-size: 14px;
+    outline: none;
 }
 
-.btn{
-width:100%;
-padding:16px;
-border:0;
-border-radius:11px;
-background:linear-gradient(90deg,#7c3aed,#db2777);
-color:white;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+.preview {
+    min-height: 190px;
+    background: #090e1b;
+    border: 1px dashed #414967;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #929ab0;
 }
 
-.btn:disabled{
-opacity:.6;
-cursor:wait;
+.preview-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
 }
 
-.btn:active{
-transform:scale(.98);
+.generate-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #8055ef, #b05bff);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
 }
 
-.preview{
-background:#090912;
-border:1px dashed #55556b;
-border-radius:12px;
-padding:35px 15px;
-text-align:center;
-color:#aaa;
+.generate-btn:hover {
+    opacity: 0.9;
 }
 
-.preview .icon{
-font-size:48px;
-margin-bottom:12px;
+.generate-btn:active {
+    transform: scale(0.99);
 }
 
-.result{
-display:none;
-background:#21163b;
-padding:18px;
-border-radius:12px;
-margin-top:18px;
-line-height:1.7;
-color:#d8c6ff;
-overflow-wrap:anywhere;
+#status {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #201a36;
+    color: #d6c7ff;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
-.result pre{
-white-space:pre-wrap;
-font-family:Arial,sans-serif;
+footer {
+    text-align: center;
+    color: #747c91;
+    padding: 25px;
+    font-size: 12px;
 }
 
-footer{
-text-align:center;
-padding:30px;
-color:#777;
-font-size:13px;
-}
+@media(max-width:650px) {
+    .hero h1 {
+        font-size: 27px;
+    }
 
-@media(min-width:650px){
-.styles{
-grid-template-columns:repeat(3,1fr);
-}
-.characters{
-grid-template-columns:repeat(4,1fr);
-}
+    .style-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
 }
 </style>
 </head>
@@ -242,402 +247,213 @@ grid-template-columns:repeat(4,1fr);
 <body>
 
 <header>
-<div class="logo">✦ ANIMORA AI</div>
-<a href="#studio">Animation Studio →</a>
+    <div class="logo">Animora<span> AI</span></div>
+    <div class="header-tag">AI Animation Studio</div>
 </header>
 
-<section class="hero">
-<h1>Create Your <span class="gradient">Animated Story</span></h1>
-<p>Choose your characters, create your story and bring your imagination to life.</p>
-</section>
+<div class="container">
 
-<main class="container" id="studio">
+    <section class="hero">
+        <h1>Turn Your Script Into <span>Animation</span></h1>
+        <p>
+            Bring your stories to life with AI-powered animated videos.
+            Paste your script, choose your style, and create.
+        </p>
+    </section>
 
-<div class="box">
-<h2>01. Choose Animation Style</h2>
-<p class="small">Select the visual style of your video.</p>
+    <!-- SCRIPT -->
+    <section class="panel">
+        <h2 class="section-title">01. Paste Your Script</h2>
 
-<div class="styles">
+        <textarea id="script"
+        placeholder="Paste your complete video script here...
 
-<div class="card selected" onclick="chooseStyle(this,'Cinematic 3D')">
-<div class="icon">🎬</div>
-<h3>Cinematic 3D</h3>
+Example:
+Scene 1: A little boy discovers a mysterious glowing door.
+Scene 2: He slowly opens the door and finds a magical world.
+Scene 3: A friendly dragon appears and welcomes him.
+
+You can create your script using ChatGPT or write your own."></textarea>
+
+        <div class="small-text">
+            Your script can be generated with ChatGPT or written by you.
+        </div>
+    </section>
+
+    <!-- STYLE -->
+    <section class="panel">
+        <h2 class="section-title">02. Choose Animation Style</h2>
+
+        <div class="style-grid">
+
+            <div class="style-card active" data-style="Cinematic 3D">
+                <div class="style-icon">🎬</div>
+                <strong>Cinematic 3D</strong>
+            </div>
+
+            <div class="style-card" data-style="Talking Animals">
+                <div class="style-icon">🐼</div>
+                <strong>Talking Animals</strong>
+            </div>
+
+            <div class="style-card" data-style="2D Cartoon">
+                <div class="style-icon">🎨</div>
+                <strong>2D Cartoon</strong>
+            </div>
+
+            <div class="style-card" data-style="Anime">
+                <div class="style-icon">⚡</div>
+                <strong>Anime</strong>
+            </div>
+
+            <div class="style-card" data-style="Horror">
+                <div class="style-icon">👻</div>
+                <strong>Horror</strong>
+            </div>
+
+            <div class="style-card" data-style="Fantasy">
+                <div class="style-icon">🐉</div>
+                <strong>Fantasy</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel">
+        <h2 class="section-title">03. Customize Your Video</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Choose Character</label>
+                <select id="character">
+                    <option>Rahul</option>
+                    <option>Alex</option>
+                    <option>Sophia</option>
+                    <option>Emma</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Voice & Language</label>
+                <select id="voice">
+                    <option>English - Male</option>
+                    <option>English - Female</option>
+                    <option>Hindi - Male</option>
+                    <option>Hindi - Female</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Video Duration</label>
+                <select id="duration">
+                    <option value="15">15 Seconds</option>
+                    <option value="30" selected>30 Seconds</option>
+                    <option value="45">45 Seconds</option>
+                    <option value="60">60 Seconds</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Video Format</label>
+                <select id="format">
+                    <option value="9:16">Vertical (9:16) - Shorts/Reels</option>
+                    <option value="16:9">Landscape (16:9)</option>
+                    <option value="1:1">Square (1:1)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Video Quality</label>
+                <select id="quality">
+                    <option>Standard</option>
+                    <option>Premium</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="panel">
+        <h2 class="section-title">04. Video Preview</h2>
+
+        <div class="preview">
+            <div>
+                <div class="preview-icon">🎥</div>
+                <p>Your generated animation will appear here.</p>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generateVideo()">
+            ✨ Generate My Video
+        </button>
+
+        <div id="status"></div>
+    </section>
+
 </div>
-
-<div class="card" onclick="chooseStyle(this,'Talking Animals')">
-<div class="icon">🐼</div>
-<h3>Talking Animals</h3>
-</div>
-
-<div class="card" onclick="chooseStyle(this,'2D Cartoon')">
-<div class="icon">🎨</div>
-<h3>2D Cartoon</h3>
-</div>
-
-<div class="card" onclick="chooseStyle(this,'Anime')">
-<div class="icon">⚡</div>
-<h3>Anime</h3>
-</div>
-
-<div class="card" onclick="chooseStyle(this,'Horror')">
-<div class="icon">👻</div>
-<h3>Horror</h3>
-</div>
-
-<div class="card" onclick="chooseStyle(this,'Fantasy')">
-<div class="icon">🧙</div>
-<h3>Fantasy</h3>
-</div>
-
-</div>
-</div>
-
-<div class="box">
-<h2>02. Create Your Story</h2>
-<p class="small">Describe what you want to see in your animation.</p>
-
-<label>Your Story Idea</label>
-
-<textarea id="story" placeholder="Example: Two friends are sitting in a restaurant. One friend tells a hilarious joke and the other starts laughing..."></textarea>
-
-<button class="btn" id="scriptButton" onclick="makeScript()">
-✨ Generate Script
-</button>
-
-<div id="scriptResult" class="result"></div>
-</div>
-
-<div class="box">
-<h2>03. Choose Your Characters</h2>
-<p class="small">Select the characters for your animated story.</p>
-
-<div class="characters">
-
-<div class="character selected" onclick="chooseCharacter(this,'Rahul')">
-<div class="emoji">👨🏻</div>
-<strong>Rahul</strong>
-<p>Young man</p>
-</div>
-
-<div class="character" onclick="chooseCharacter(this,'Alex')">
-<div class="emoji">👨🏽</div>
-<strong>Alex</strong>
-<p>Young man</p>
-</div>
-
-<div class="character" onclick="chooseCharacter(this,'Sophia')">
-<div class="emoji">👩🏻</div>
-<strong>Sophia</strong>
-<p>Young woman</p>
-</div>
-
-<div class="character" onclick="chooseCharacter(this,'Emma')">
-<div class="emoji">👩🏽</div>
-<strong>Emma</strong>
-<p>Young woman</p>
-</div>
-
-</div>
-
-<p id="characterInfo" style="color:#aaa;margin-top:15px;font-size:13px;">
-Selected: Rahul
-</p>
-</div>
-
-<div class="box">
-<h2>04. Choose AI Voices</h2>
-
-<label>Character Voice</label>
-
-<select id="voice">
-<option>Male - Natural</option>
-<option>Male - Deep</option>
-<option>Male - Energetic</option>
-<option>Female - Natural</option>
-<option>Female - Soft</option>
-<option>Female - Energetic</option>
-</select>
-
-<label>Language</label>
-
-<select id="language">
-<option>English</option>
-<option>Hindi</option>
-<option>Hinglish</option>
-<option>Punjabi</option>
-</select>
-</div>
-
-<div class="box">
-<h2>05. Video Settings</h2>
-
-<label>Video Duration</label>
-
-<select id="duration">
-<option value="15">15 Seconds</option>
-<option value="30" selected>30 Seconds</option>
-<option value="45">45 Seconds</option>
-<option value="60">60 Seconds</option>
-</select>
-
-<label>Video Format</label>
-
-<select id="format">
-<option>9:16 - Reels & Shorts</option>
-<option>16:9 - YouTube</option>
-<option>1:1 - Instagram Square</option>
-</select>
-
-<label>Animation Quality</label>
-
-<select id="quality">
-<option>Standard</option>
-<option>Premium Cinematic</option>
-</select>
-</div>
-
-<div class="box">
-<h2>06. Your Video Preview</h2>
-
-<div class="preview">
-<div class="icon">🎥</div>
-<p>Your animation preview will appear here.</p>
-<p style="font-size:12px;margin-top:10px;">
-Complete your settings to prepare your project.
-</p>
-</div>
-</div>
-
-<div class="box">
-<h2>07. Generate Animation</h2>
-<p class="small">Generate your AI animation script.</p>
-
-<button class="btn" id="animationButton" onclick="generateAnimation()">
-🚀 Prepare My Animation
-</button>
-
-<div id="finalResult" class="result"></div>
-</div>
-
-</main>
 
 <footer>
-© 2026 Animora AI<br><br>
-Create. Animate. Inspire.
+    © 2026 Animora AI. Create Something Amazing.
 </footer>
 
 <script>
 
-"use strict";
-
-const API_URL = "https://animora-ai-api.vansh250903.workers.dev/";
-
 let selectedStyle = "Cinematic 3D";
-let selectedCharacter = "Rahul";
 
-let cachedScript = "";
-let cachedRequest = "";
+document.querySelectorAll(".style-card").forEach(card => {
 
-function chooseStyle(element,style){
+    card.addEventListener("click", function() {
 
-document.querySelectorAll(".card").forEach(card=>{
-card.classList.remove("selected");
+        document.querySelectorAll(".style-card").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        selectedStyle = this.dataset.style;
+
+    });
+
 });
 
-element.classList.add("selected");
-
-selectedStyle = style;
-cachedScript = "";
-cachedRequest = "";
-
-}
-
-function chooseCharacter(element,name){
-
-document.querySelectorAll(".character").forEach(card=>{
-card.classList.remove("selected");
-});
-
-element.classList.add("selected");
-
-selectedCharacter = name;
-
-document.getElementById("characterInfo").innerText =
-"Selected: "+name;
-
-cachedScript = "";
-cachedRequest = "";
-
-}
-
-function getProjectData(){
-
-return {
-story: document.getElementById("story").value.trim(),
-style: selectedStyle,
-character: selectedCharacter,
-duration: document.getElementById("duration").value + " seconds"
-};
-
-}
-
-function getRequestKey(data){
-
-return JSON.stringify(data);
-
-}
-
-async function requestScript(){
-
-const data = getProjectData();
-
-if(!data.story){
-alert("Please enter your story idea first.");
-document.getElementById("story").focus();
-return null;
-}
-
-const requestKey = getRequestKey(data);
-
-if(cachedScript && cachedRequest === requestKey){
-return cachedScript;
-}
-
-const response = await fetch(API_URL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(data)
-});
-
-const result = await response.json().catch(()=>({}));
-
-if(!response.ok){
-throw new Error(result.error || "AI generation failed. Please try again.");
-}
-
-if(!result.success || !result.script){
-throw new Error("The AI returned an empty script. Please try again.");
-}
-
-cachedScript = result.script;
-cachedRequest = requestKey;
-
-return result.script;
-
-}
-
-async function makeScript(){
-
-const button = document.getElementById("scriptButton");
-const result = document.getElementById("scriptResult");
-
-button.disabled = true;
-button.textContent = "Generating AI Script...";
-
-result.style.display = "block";
-result.textContent = "✨ Animora AI is writing your animation script. Please wait...";
-
-try{
-
-const script = await requestScript();
-
-result.innerHTML = "";
-
-const heading = document.createElement("h3");
-heading.textContent = "✨ Your AI Animation Script";
-
-const content = document.createElement("pre");
-content.style.marginTop = "15px";
-content.textContent = script;
-
-result.appendChild(heading);
-result.appendChild(content);
-
-}catch(error){
-
-result.textContent = "Generation failed: " + error.message;
-
-}finally{
-
-button.disabled = false;
-button.textContent = "✨ Generate Script";
-
-}
-
-}
-
-async function generateAnimation(){
-
-const button = document.getElementById("animationButton");
-const result = document.getElementById("finalResult");
-
-button.disabled = true;
-button.textContent = "Generating Your Script...";
-
-result.style.display = "block";
-
-result.textContent = "🚀 Animora AI is preparing your animation script. Please wait...";
-
-try{
-
-const script = await requestScript();
-
-const settings = getProjectData();
-
-result.innerHTML = "";
-
-const heading = document.createElement("h3");
-heading.textContent = "🎬 AI Script Generated Successfully!";
-
-const details = document.createElement("p");
-
-details.style.marginTop = "15px";
-
-details.textContent =
-"Animation: " + settings.style + "\n" +
-"Character: " + settings.character + "\n" +
-"Voice: " + document.getElementById("voice").value + "\n" +
-"Language: " + document.getElementById("language").value + "\n" +
-"Duration: " + settings.duration + "\n" +
-"Format: " + document.getElementById("format").value + "\n" +
-"Quality: " + document.getElementById("quality").value;
-
-details.style.whiteSpace = "pre-line";
-
-const scriptHeading = document.createElement("h3");
-scriptHeading.style.marginTop = "20px";
-scriptHeading.textContent = "Your Animation Script";
-
-const content = document.createElement("pre");
-content.style.marginTop = "12px";
-content.textContent = script;
-
-const note = document.createElement("p");
-note.style.marginTop = "20px";
-note.style.fontSize = "13px";
-note.textContent =
-"Your AI script is ready. Actual video rendering and animation generation will be connected in the next development stage.";
-
-result.appendChild(heading);
-result.appendChild(details);
-result.appendChild(scriptHeading);
-result.appendChild(content);
-result.appendChild(note);
-
-result.scrollIntoView({behavior:"smooth"});
-
-}catch(error){
-
-result.textContent = "Generation failed: " + error.message;
-
-}finally{
-
-button.disabled = false;
-button.textContent = "🚀 Prepare My Animation";
-
-}
+function generateVideo() {
+
+    const script = document.getElementById("script").value.trim();
+    const status = document.getElementById("status");
+
+    if (!script) {
+        alert("Please paste your video script first.");
+        return;
+    }
+
+    const settings = {
+        script: script,
+        style: selectedStyle,
+        character: document.getElementById("character").value,
+        voice: document.getElementById("voice").value,
+        duration: document.getElementById("duration").value,
+        format: document.getElementById("format").value,
+        quality: document.getElementById("quality").value
+    };
+
+    status.style.display = "block";
+
+    status.innerHTML =
+        "✅ Your script and animation settings are ready!<br><br>" +
+        "🎨 Style: " + settings.style + "<br>" +
+        "🎭 Character: " + settings.character + "<br>" +
+        "🎙️ Voice: " + settings.voice + "<br>" +
+        "⏱️ Duration: " + settings.duration + " seconds<br>" +
+        "📱 Format: " + settings.format + "<br><br>" +
+        "🚀 The AI video-generation engine is the next development stage. " +
+        "Your settings are ready for integration.";
+
+    window.scrollTo({
+        top: status.getBoundingClientRect().top + window.scrollY - 120,
+        behavior: "smooth"
+    });
 
 }
 
